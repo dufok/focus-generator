@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Focus Generator — генератор частот для концентрации</title>
+  <meta name="description" content="Генератор звука для фокусировки внимания: розовый/коричневый шум, 40 Гц гамма-модуляция и бинауральные биения. Web Audio, без установки." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>Focus<span class="dot">.</span>Generator</h1>
+      <p class="sub">Звуковой контур для концентрации — шум, 40&nbsp;Гц гамма, бинауральные биения</p>
+    </header>
+
+    <section class="presets" aria-label="Пресеты">
+      <button class="preset" data-preset="deep">Deep Focus<small>40 Гц + коричневый</small></button>
+      <button class="preset" data-preset="alpha">Alpha Calm<small>10 Гц бинаур.</small></button>
+      <button class="preset" data-preset="noise">Just Noise<small>розовый шум</small></button>
+      <button class="preset" data-preset="flow">Flow<small>40 Гц + розовый</small></button>
+    </section>
+
+    <section class="transport">
+      <button id="playBtn" class="play" aria-pressed="false">
+        <span class="ico">▶</span><span class="label">Запустить</span>
+      </button>
+      <div class="master">
+        <label for="masterVol">Громкость</label>
+        <input id="masterVol" type="range" min="0" max="100" value="45" />
+        <output id="masterVal">45%</output>
+      </div>
+      <div class="timer">
+        <label for="timerSel">Таймер</label>
+        <select id="timerSel">
+          <option value="0">∞</option>
+          <option value="1500">25 мин</option>
+          <option value="3000">50 мин</option>
+          <option value="5400">90 мин</option>
+        </select>
+        <output id="timerLeft"></output>
+      </div>
+    </section>
+
+    <!-- NOISE -->
+    <section class="layer" data-layer="noise">
+      <div class="layer-head">
+        <label class="switch"><input type="checkbox" id="noiseOn" /><span></span></label>
+        <h2>Шум</h2>
+        <span class="hint">самое надёжное по данным · держи негромко (~45&nbsp;дБ)</span>
+      </div>
+      <div class="row">
+        <div class="seg" role="radiogroup" aria-label="Тип шума">
+          <button class="segbtn active" data-noise="pink">Розовый</button>
+          <button class="segbtn" data-noise="brown">Коричневый</button>
+          <button class="segbtn" data-noise="white">Белый</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="noiseVol">Уровень</label>
+        <input id="noiseVol" type="range" min="0" max="100" value="50" />
+        <output id="noiseVal">50%</output>
+      </div>
+    </section>
+
+    <!-- 40 Hz PULSE -->
+    <section class="layer" data-layer="pulse">
+      <div class="layer-head">
+        <label class="switch"><input type="checkbox" id="pulseOn" /><span></span></label>
+        <h2>Гамма-пульс</h2>
+        <span class="hint">амплитудная модуляция · работает и на колонках</span>
+      </div>
+      <div class="row">
+        <label for="pulseFreq">Частота пульса</label>
+        <input id="pulseFreq" type="range" min="1" max="50" step="1" value="40" />
+        <output id="pulseFreqVal">40 Гц</output>
+      </div>
+      <div class="row">
+        <label for="carrierFreq">Тон-носитель</label>
+        <input id="carrierFreq" type="range" min="80" max="500" step="5" value="200" />
+        <output id="carrierVal">200 Гц</output>
+      </div>
+      <div class="row">
+        <label for="pulseVol">Уровень</label>
+        <input id="pulseVol" type="range" min="0" max="100" value="35" />
+        <output id="pulseVal">35%</output>
+      </div>
+    </section>
+
+    <!-- BINAURAL -->
+    <section class="layer" data-layer="binaural">
+      <div class="layer-head">
+        <label class="switch"><input type="checkbox" id="binOn" /><span></span></label>
+        <h2>Бинауральные биения</h2>
+        <span class="hint warn">⚠ только в наушниках</span>
+      </div>
+      <div class="row">
+        <label for="beatFreq">Биение</label>
+        <input id="beatFreq" type="range" min="1" max="40" step="0.5" value="10" />
+        <output id="beatVal">10 Гц</output>
+      </div>
+      <div class="row">
+        <label for="binCarrier">Тон-носитель</label>
+        <input id="binCarrier" type="range" min="100" max="500" step="5" value="220" />
+        <output id="binCarrierVal">220 Гц</output>
+      </div>
+      <div class="row">
+        <label for="binVol">Уровень</label>
+        <input id="binVol" type="range" min="0" max="100" value="30" />
+        <output id="binVal">30%</output>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Эффект индивидуален и в исследованиях непоследователен. Лучше всего доказан негромкий шум; 40&nbsp;Гц — самый перспективный «частотный» режим, эффект чаще накопительный. Не использовать при эпилепсии / фоточувствительности.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

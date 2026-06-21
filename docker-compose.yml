@@ -1,0 +1,7 @@
+services:
+  focus-generator:
+    build: .
+    container_name: focus-generator
+    restart: unless-stopped
+    ports:
+      - "8091:80"   # http://192.168.1.2:8091 on proserver LAN
